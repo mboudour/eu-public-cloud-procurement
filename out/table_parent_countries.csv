@@ -1,0 +1,22 @@
+grp,parent_sym,0
+Other IT,FR,0.176
+Other IT,US,0.11
+Other IT,UK,0.107
+Other IT,DE,0.097
+Other IT,JP,0.087
+Other IT,NO,0.058
+Other IT,CA,0.046
+Other IT,IE,0.04
+Supplier-only reseller,CH,0.643
+Supplier-only reseller,NO,0.196
+Supplier-only reseller,DE,0.145
+Supplier-only reseller,US,0.014
+Supplier-only reseller,IE,0.001
+Vendor-linked,US,0.393
+Vendor-linked,CH,0.165
+Vendor-linked,NO,0.116
+Vendor-linked,DE,0.074
+Vendor-linked,UK,0.068
+Vendor-linked,FR,0.067
+Vendor-linked,JP,0.036
+Vendor-linked,PL,0.031

@@ -1,0 +1,6 @@
+channel,awards,noncompetitive_share,single_offer_competitive_share,or_noncomp,ci_low,ci_high,p,or_single,ci_low_s,ci_high_s,p_s
+Vendor direct,39,0.278,0.227,8.01,2.54,25.22,0.00038,3.71,1.04,13.20,0.043
+"Reseller, product-confirmed",133,0.083,0.128,0.89,0.27,2.91,0.85,0.56,0.25,1.23,0.15
+Product in title,847,0.048,0.267,0.51,0.32,0.82,0.0058,0.89,0.67,1.19,0.44
+"Reseller, supplier-only",121,0.025,0.195,0.34,0.07,1.60,0.17,1.02,0.50,2.10,0.95
+Other IT (reference),5751,0.075,0.251,1,,,,1,,,

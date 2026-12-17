@@ -1,0 +1,28 @@
+{
+ "VENDOR_WIN": {
+  "Microsoft": "\\bmicrosoft\\b",
+  "Oracle": "\\boracle\\b",
+  "AWS": "amazon web services|amazon data services|\\baws emea\\b",
+  "Google": "\\bgoogle\\b"
+ },
+ "RESELLER_CORE": {
+  "SoftwareONE": "software\\s?one|\\bcomparex\\b",
+  "Crayon": "\\bcrayon\\b",
+  "Bechtle": "\\bbechtle\\b",
+  "Insight": "\\binsight (?:direct|enterprises|technology)"
+ },
+ "RESELLER_WIDE": "\\batea\\b|\\bcomputacenter\\b|\\bdustin\\b|\\bcancom\\b|\\bshi international\\b|\\bspecialist computer centres\\b",
+ "PRODUCT": {
+  "Microsoft": "\\bmicrosoft\\b|\\bazure\\b|office\\s?365|\\bm365\\b|sharepoint|dynamics\\s?365|exchange online|enterprise agreement",
+  "Oracle": "\\boracle\\b",
+  "AWS": "amazon web services|\\baws\\b",
+  "Google": "google cloud|google workspace|g suite|\\bgcp\\b"
+ },
+ "CLOUD_KW": "\\bcloud\\b|\\bclouds?-|\\bsaas\\b|\\biaas\\b|\\bpaas\\b|\\bazure\\b|amazon web services|\\baws\\b|google cloud|google workspace|office\\s?365|microsoft\\s?365|\\bm365\\b|\\bnube\\b|\\bnuvem\\b|\\bnuage\\b|\\bnuvola\\b|chmur|\\bfelh\u0151|\\bpilve|\\bdebes|\\bm\u0101ko\u0146|\\b\u03bd\u03ad\u03c6\u03bf|\\b\u03bd\u03b5\u03c6\u03bf|\\b\u043e\u0431\u043b\u0430\u043a|\\bcloud-",
+ "CLOUD_CPV": [
+  "72317000",
+  "72318000",
+  "72415000",
+  "72416000"
+ ]
+}

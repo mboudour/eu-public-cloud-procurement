@@ -1,0 +1,37 @@
+{
+ "eu27": 27,
+ "event_countries": [
+  "NL",
+  "EL",
+  "FR",
+  "IT"
+ ],
+ "excluded_thin_panels": [
+  "CY",
+  "MT"
+ ],
+ "controls": [
+  "AT",
+  "BE",
+  "BG",
+  "CZ",
+  "DE",
+  "DK",
+  "EE",
+  "ES",
+  "FI",
+  "HR",
+  "HU",
+  "IE",
+  "LT",
+  "LU",
+  "LV",
+  "PL",
+  "PT",
+  "RO",
+  "SE",
+  "SI",
+  "SK"
+ ],
+ "n_controls": 21
+}
