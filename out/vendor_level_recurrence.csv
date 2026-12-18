@@ -3,15 +3,11 @@ vendor (any supplier),Microsoft,1037,0.420443587270974
 vendor (any supplier),Oracle,476,0.4264705882352941
 vendor (any supplier),AWS,21,0.09523809523809523
 vendor (any supplier),Google,19,0.2631578947368421
-supplier group (benchmark),software\s?one|comparex,349,0.2808022922636103
-supplier group (benchmark),bechtle,266,0.3233082706766917
 supplier group (benchmark),atos,357,0.3277310924369748
 supplier group (benchmark),t-?systems|deutsche telekom|telekom deutschland|t-?mobile,263,0.44106463878326996
 supplier group (benchmark),cgi,313,0.30670926517571884
 supplier group (benchmark),inetum|gfi,274,0.4197080291970803
 supplier group (benchmark),orange,212,0.2641509433962264
-supplier group (benchmark),crayon,262,0.29770992366412213
 supplier group (benchmark),fujitsu,270,0.2851851851851852
 supplier group (benchmark),sopra steria,230,0.3173913043478261
 supplier group (benchmark),capgemini,242,0.3181818181818182
-supplier group (benchmark),atea,205,0.33658536585365856

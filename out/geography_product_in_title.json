@@ -1,0 +1,78 @@
+{
+ "nonEU_points_by_channel": {
+  "Product in title": 6.0,
+  "Reseller, product-confirmed": 11.6,
+  "Vendor direct": 18.6
+ },
+ "nonEU_share_vendor_linked": 36.2,
+ "PIT_vs_other_legal": {
+  "r_PIT": 0.978,
+  "r_other": 0.9422,
+  "diff": 0.0358,
+  "ci95": [
+   0.0295,
+   0.0422
+  ]
+ },
+ "PIT_vs_other_parent_sym": {
+  "r_PIT": 0.7981,
+  "r_other": 0.8447,
+  "diff": -0.0466,
+  "ci95": [
+   -0.0694,
+   -0.0262
+  ]
+ },
+ "PIT_nonEU": 9.2,
+ "other_nonEU": 6.4,
+ "PIT_ownership_scenarios": [
+  {
+   "order": "random suppliers",
+   "destination": "US",
+   "halve": {
+    "suppliers": 1441,
+    "share_of_other_IT_notices": 0.0218
+   },
+   "close": {
+    "suppliers": 2692,
+    "share_of_other_IT_notices": 0.0436
+   }
+  },
+  {
+   "order": "random suppliers",
+   "destination": "EU",
+   "halve": {
+    "suppliers": 1406,
+    "share_of_other_IT_notices": 0.0212
+   },
+   "close": {
+    "suppliers": 2638,
+    "share_of_other_IT_notices": 0.0423
+   }
+  },
+  {
+   "order": "largest suppliers first",
+   "destination": "US",
+   "halve": {
+    "suppliers": 19,
+    "share_of_other_IT_notices": 0.0225
+   },
+   "close": {
+    "suppliers": 50,
+    "share_of_other_IT_notices": 0.0439
+   }
+  },
+  {
+   "order": "largest suppliers first",
+   "destination": "EU",
+   "halve": {
+    "suppliers": 18,
+    "share_of_other_IT_notices": 0.0217
+   },
+   "close": {
+    "suppliers": 48,
+    "share_of_other_IT_notices": 0.0427
+   }
+  }
+ ]
+}

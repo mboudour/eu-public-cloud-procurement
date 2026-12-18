@@ -1,6 +1,6 @@
 # European Public Cloud Procurement, 2016–2025
 
-Replication material for Boudourides and Siapera, *European Public Cloud Procurement, 2016–2025: Competition, Contract Modification and Cross-Border Dependence on Hyperscalers* (submitted to *Government Information Quarterly*). Release v1.2 corresponds to the revised manuscript; v1.0 and v1.1 correspond to earlier versions.
+Replication material for Boudourides and Siapera, *European Public Cloud Procurement, 2016–2025: Competition, Contract Modification and Cross-Border Dependence on Hyperscalers* (submitted to *Government Information Quarterly*). Release v1.3 corresponds to the revised manuscript; v1.0–v1.2 correspond to earlier versions.
 
 ## Unit of analysis
 
@@ -23,10 +23,10 @@ The contract award notice. The TED Search API returns the lot results, offer cou
 | 5 | `harmonize_notice.py` | `data/notices.parquet`, `data/notice_winners.parquet`, buyer entities, `out/sample_flow.csv` |
 | 6 | `classify_notice.py` | channels, cloud subset, validation (`out/classification_report.json`, `out/classification_dictionaries.json`) |
 | 7 | `link_modifs.py` | `data/modif_links.parquet` |
-| 8 | `competition_notice.py main / robust / cloud / visibility` | Table 1, robustness, Table 5, visibility check |
+| 8 | `competition_notice.py main / robust / cloud / cloud_generic / visibility` | Table 1, robustness, Table 5 and its generic-term variant, visibility check |
 | 9 | `modifications_notice.py` | Table 2, Cox models, linkage diagnostics |
 | 10 | `persistence_notice.py` | recurrence models, vendor-level recurrence and benchmark |
-| 11 | `geography_notice.py`, `figure_quotient.py` | Table 3, Table 6, bootstrap (2,000 resamples of buyer entities), supplier-level ownership scenarios, Figure 1 (all EU buyer countries as nodes, fixed positions) |
+| 11 | `geography_notice.py`, `geography_extra.py`, `figure_quotient.py` | Table 3, Table 6, bootstrap (2,000 resamples of buyer entities), supplier-level ownership scenarios, Figure 1 (all EU buyer countries as nodes, fixed positions) |
 | 12 | `policy.py` | Table 4, Figure S1 |
 
 `common.py` holds the country groups and the parent-company dictionary shared by steps 10–11.
@@ -40,11 +40,11 @@ The contract award notice. The TED Search API returns the lot results, offer cou
 | Modification linkage (Section 3.3) | `out/modif_linkage_flow.csv`, `out/modif_linkage_by_country.csv` |
 | Table 1 | `out/table1_descriptives.csv`, `out/table1_models.csv` |
 | Table 2 | `out/table2_descriptives.csv`, `out/table2_models.csv`, `out/table2_cox.csv` |
-| Section 5.3 | `out/table3_persistence_desc.csv`, `out/table3_persistence_models.csv`, `out/vendor_level_recurrence.csv` |
-| Table 3, Section 5.4 | `out/geography_summary.csv`, `out/geography_by_year.csv`, `out/geography_sensitivity.json`, `out/table_parent_countries.csv` |
+| Section 5.3 | `out/table3_persistence_desc.csv`, `out/table3_persistence_models.csv`, `out/persistence_degree_support.csv`, `out/vendor_level_recurrence.csv` |
+| Table 3, Section 5.4 | `out/geography_summary.csv`, `out/geography_by_year.csv`, `out/geography_sensitivity.json`, `out/table_parent_countries.csv`, `out/geography_product_in_title.json`, `out/geography_trend_by_channel.csv` |
 | Figure 1a / 1b | `out/fig1a_vendor_linked.pdf`, `out/fig1b_other_it.pdf` |
 | Table 4, Figure S1 | `out/table4_policy.csv`, `out/policy_design.json`, `out/figS_policy_paths.pdf` |
-| Table 5 | `out/table5_cloud_descriptives.csv`, `out/table5_cloud_models.csv` |
+| Table 5 | `out/table5_cloud_descriptives.csv`, `out/table5_cloud_models.csv` (generic-term subset: `*_generic.csv`) |
 | Table 6 | `out/table6_greece_flows.csv` |
 | Section 5.6 | `out/robustness_competition.csv`, `out/visibility_check.csv`, `out/visibility_check.json` |
 

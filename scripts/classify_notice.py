@@ -24,6 +24,9 @@ CLOUD_KW = (r'\bcloud\b|\bclouds?-|\bsaas\b|\biaas\b|\bpaas\b|\bazure\b|amazon w
             r'google workspace|office\s?365|microsoft\s?365|\bm365\b|\bnube\b|\bnuvem\b|\bnuage\b|\bnuvola\b|chmur|'
             r'\bfelhő|\bpilve|\bdebes|\bmākoņ|\bνέφο|\bνεφο|\bоблак|\bcloud-')
 CLOUD_CPV = {'72317000', '72416000', '72415000', '72318000'}
+# generic cloud terms only (no vendor service names), used for a sensitivity analysis of the cloud subset
+CLOUD_GENERIC = (r'\bcloud\b|\bclouds?-|\bsaas\b|\biaas\b|\bpaas\b|\bnube\b|\bnuvem\b|\bnuage\b|\bnuvola\b|chmur|'
+                 r'\bfelhő|\bpilve|\bdebes|\bmākoņ|\bνέφο|\bνεφο|\bоблак|\bcloud-')
 
 wn = W.winner_name.fillna('').str.lower()
 m = pd.DataFrame({k: wn.str.contains(p, regex=True) for k, p in VENDOR_WIN.items()})
@@ -46,6 +49,7 @@ tt = N.text.fillna('').str.lower(); ds = N.description.fillna('').str.lower()
 N['text_vendor'] = which(tt); N['desc_vendor'] = which(ds)
 cpvs = N.cpv_all.fillna('') + ' ' + N.cpv.fillna('')
 N['cloud'] = (tt.str.contains(CLOUD_KW, regex=True) | cpvs.str.split().map(lambda x: bool(set(x) & CLOUD_CPV))).astype(int)
+N['cloud_generic'] = (tt.str.contains(CLOUD_GENERIC, regex=True) | cpvs.str.split().map(lambda x: bool(set(x) & CLOUD_CPV))).astype(int)
 ch = pd.Series('Other IT', index=N.index)
 ch[N.text_vendor != ''] = 'Product in title'
 ch[(N.win_reseller != '') & (N.text_vendor == '')] = 'Reseller, supplier-only'
@@ -75,6 +79,6 @@ both = e[(e.text_vendor != '') & (e.desc_vendor != '')]
 out['text_desc_same_vendor'] = dict(n=len(both), agree=int((both.text_vendor == both.desc_vendor).sum()))
 json.dump(out, open('out/classification_report.json', 'w'), indent=1, default=str, ensure_ascii=False)
 json.dump(dict(VENDOR_WIN=VENDOR_WIN, RESELLER_CORE=RESELLER_CORE, RESELLER_WIDE=RESELLER_WIDE, PRODUCT=PRODUCT,
-               CLOUD_KW=CLOUD_KW, CLOUD_CPV=sorted(CLOUD_CPV)), open('out/classification_dictionaries.json', 'w'), indent=1, ensure_ascii=False)
+               CLOUD_KW=CLOUD_KW, CLOUD_GENERIC=CLOUD_GENERIC, CLOUD_CPV=sorted(CLOUD_CPV)), open('out/classification_dictionaries.json', 'w'), indent=1, ensure_ascii=False)
 for k, v in out.items():
     if k not in ('product_vendor_by_channel', 'text_coverage_by_format_year'): print(k, v)

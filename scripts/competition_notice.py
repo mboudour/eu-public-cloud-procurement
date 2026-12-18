@@ -10,8 +10,8 @@ N = pd.read_parquet('data/notices_classified.parquet')
 KEEP_TEXT = len(sys.argv) > 1 and sys.argv[1] == 'visibility'
 if not KEEP_TEXT and len(sys.argv) > 1 and sys.argv[1] != 'main':
     N = N.drop(columns=['text', 'description', 'lot_titles', 'notice_title', 'notice_title_eng', 'cpv_all'])
-NONCOMP = {'NOC', 'NIP', 'AWP', 'NOP', 'neg-wo-call'}
-COMP = {'OPE', 'RES', 'NIC', 'COD', 'INP', 'open', 'restricted', 'neg-w-call', 'comp-dial', 'innovation', 'comp-tend'}
+NONCOMP = {'NOC', 'AWP', 'NOP', 'neg-wo-call'}          # NIP = negotiated procedure with prior publication (competitive)
+COMP = {'OPE', 'RES', 'NIC', 'NIP', 'COD', 'INP', 'open', 'restricted', 'neg-w-call', 'comp-dial', 'innovation', 'comp-tend'}
 EU = set('AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split())
 N['noncomp'] = np.where(N.procedure.isin(NONCOMP), 1, np.where(N.procedure.isin(COMP), 0, np.nan))
 N['competitive_proc'] = N.procedure.isin(COMP)
@@ -105,8 +105,8 @@ elif which == 'robust':
         print('done', lab, flush=True)
     R = pd.DataFrame(R); R.to_csv('out/robustness_competition.csv', index=False)
     print(R[['model', 'outcome', 'channel', 'OR', 'OR_lo', 'OR_hi', 'p', 'n']].round(3).to_string(index=False))
-elif which == 'cloud':
-    Cl = N[N.cloud == 1].copy()
+elif which in ('cloud', 'cloud_generic'):
+    Cl = N[N[which] == 1].copy()
     cd = Cl.groupby('channel').agg(notices=('key', 'size'), noncomp=('noncomp', 'mean'), single_in_competitive=('single_comp', 'mean'),
                                   n_noncomp=('noncomp', 'count'), n_single_comp=('single_comp', 'count')).reindex(ORDER)
     R = []
@@ -117,7 +117,8 @@ elif which == 'cloud':
     P = P[P.chan != 'drop']
     for y in ['noncomp', 'single_comp']:
         R += logit(P, y, 'cloud pooled', order=['Other IT', 'Vendor-linked'])
-    R = pd.DataFrame(R); cd.to_csv('out/table5_cloud_descriptives.csv'); R.to_csv('out/table5_cloud_models.csv', index=False)
+    R = pd.DataFrame(R); suf = '' if which == 'cloud' else '_generic'
+    cd.to_csv(f'out/table5_cloud_descriptives{suf}.csv'); R.to_csv(f'out/table5_cloud_models{suf}.csv', index=False)
     print(cd.round(3).to_string()); print(R[['model', 'outcome', 'channel', 'OR', 'OR_lo', 'OR_hi', 'p', 'n', 'n_channel']].round(3).to_string(index=False))
 elif which == 'visibility':
     # Do candidate omissions (other-IT eForms notices whose description names a vendor product) differ in procedure?
