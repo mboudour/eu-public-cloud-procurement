@@ -24,24 +24,25 @@ def draw(sub, fname, share_thr, POS=None, NODES=None):
         G.nodes[n]['self'] = int(W.get((n, n), 0))
     if POS is None: return G
     A = nx.nx_agraph.to_agraph(G)
-    A.graph_attr.update(overlap='false', splines='true', sep='+14', outputorder='edgesfirst', dpi='300',)
+    A.graph_attr.update(splines='false', outputorder='edgesfirst', dpi='300',)
     mx = card.reindex(list(G.nodes())).max()
     for n in G.nodes():
-        s = 0.35 + 1.3 * np.sqrt(card.get(n, 1) / mx)
+        s = 0.3 + 0.95 * np.sqrt(card.get(n, 1) / mx)
         A.get_node(n).attr.update(shape='circle', fixedsize='true', width=f'{s:.2f}', label=n, labelloc='c', fontsize='11',
                                   fontname='Helvetica', style='filled', fillcolor='#dbe6f3' if n in EU else '#f6d5c8',
-                                  color='#3b5b85' if n in EU else '#a5432a', pos=f'{POS[n][0]:.3f},{POS[n][1]:.3f}!')
-    for k, (x, y) in enumerate([(-0.5, -0.5), (9.9, 9.9)]):
-        A.add_node(f'_c{k}', shape='point', width='0.01', style='invis', pos=f'{x},{y}!')
+                                  color='#3b5b85' if n in EU else '#a5432a', pos=f'{POS[n][0] + 1.2:.3f},{POS[n][1] + 1.2:.3f}!')
+    for k, (x, y) in enumerate([(0.6, 0.6), (11.2, 11.2)]):
+        A.add_node(f'_c{k}', shape='point', width='0.01', style='invis', pos=f'{x:.2f},{y:.2f}!')
     wmax = max(w for *_, w in G.edges(data='weight'))
     for u, v, w in G.edges(data='weight'):
         A.get_edge(u, v).attr.update(penwidth=f'{0.4 + 5 * (w / wmax) ** 0.5:.2f}', arrowsize='0.5',
                                      color='#a5432aaa' if v not in EU else '#3b5b8588')
-    for ext in ('pdf', 'svg', 'png'): A.draw(f'out/{fname}.{ext}', prog='neato', args='-n -s1')
+    for ext in ('pdf', 'svg', 'png'): A.draw(f'out/{fname}.{ext}', prog='neato', args='-n')
     return dict(n=round(float(sub.w.sum())), r=round(r, 3), thr=thr, nodes=G.number_of_nodes(), edges=G.number_of_edges(), wmax=wmax)
 TH = 0.005
 Ga = draw(d[d.grp == 'Vendor-linked'], None, TH); Gb = draw(d[d.grp == 'Other IT'], None, TH)
-U = nx.Graph(); U.add_edges_from(Ga.edges()); U.add_edges_from(Gb.edges())
+U = nx.Graph(); U.add_nodes_from(sorted(set(d.b)))            # every EU buyer country is shown in both panels
+U.add_edges_from(Ga.edges()); U.add_edges_from(Gb.edges())
 P = nx.nx_agraph.graphviz_layout(U, prog='neato', args='-Goverlap=false -Gsep=+30')
 A_ = np.array(list(P.values())); mn = A_.min(0); sc = 8.0 / (A_.max(0) - mn).max()
 P = {k: ((v[0]-mn[0])*sc+0.7, (v[1]-mn[1])*sc+0.7) for k, v in P.items()}

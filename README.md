@@ -1,6 +1,6 @@
 # European Public Cloud Procurement, 2016–2025
 
-Replication material for Boudourides and Siapera, *European Public Cloud Procurement, 2016–2025: Competition, Contract Modification and Cross-Border Dependence on Hyperscalers* (submitted to *Government Information Quarterly*). Release v1.1 corresponds to the revised manuscript; v1.0 corresponds to the previous version.
+Replication material for Boudourides and Siapera, *European Public Cloud Procurement, 2016–2025: Competition, Contract Modification and Cross-Border Dependence on Hyperscalers* (submitted to *Government Information Quarterly*). Release v1.2 corresponds to the revised manuscript; v1.0 and v1.1 correspond to earlier versions.
 
 ## Unit of analysis
 
@@ -26,7 +26,7 @@ The contract award notice. The TED Search API returns the lot results, offer cou
 | 8 | `competition_notice.py main / robust / cloud / visibility` | Table 1, robustness, Table 5, visibility check |
 | 9 | `modifications_notice.py` | Table 2, Cox models, linkage diagnostics |
 | 10 | `persistence_notice.py` | recurrence models, vendor-level recurrence and benchmark |
-| 11 | `geography_notice.py`, `figure_quotient.py` | Table 3, bootstrap (2,000 resamples of buyer entities), supplier-level ownership scenarios, Figure 1 |
+| 11 | `geography_notice.py`, `figure_quotient.py` | Table 3, Table 6, bootstrap (2,000 resamples of buyer entities), supplier-level ownership scenarios, Figure 1 (all EU buyer countries as nodes, fixed positions) |
 | 12 | `policy.py` | Table 4, Figure S1 |
 
 `common.py` holds the country groups and the parent-company dictionary shared by steps 10–11.
@@ -45,6 +45,7 @@ The contract award notice. The TED Search API returns the lot results, offer cou
 | Figure 1a / 1b | `out/fig1a_vendor_linked.pdf`, `out/fig1b_other_it.pdf` |
 | Table 4, Figure S1 | `out/table4_policy.csv`, `out/policy_design.json`, `out/figS_policy_paths.pdf` |
 | Table 5 | `out/table5_cloud_descriptives.csv`, `out/table5_cloud_models.csv` |
+| Table 6 | `out/table6_greece_flows.csv` |
 | Section 5.6 | `out/robustness_competition.csv`, `out/visibility_check.csv`, `out/visibility_check.json` |
 
 ## Classification rules

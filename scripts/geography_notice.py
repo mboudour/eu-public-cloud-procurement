@@ -106,3 +106,7 @@ sens = dict(r_vendor_linked=round(r_v, 4), r_other_IT=round(r_o0, 4), candidate_
             candidate_share_of_other_IT_notices=round(float(O[cand_mask].w.sum() / O.w.sum()), 4), scenarios=scen)
 json.dump(dict(bootstrap=boot, ownership_sensitivity=sens), open('out/geography_sensitivity.json', 'w'), indent=1, default=str)
 print(json.dumps(sens, indent=1, default=str))
+
+# ---- complete (unfiltered) flows of Greek buyers (Table 6)
+el = d[(d.b == 'EL') & d.grp.isin(['Vendor-linked', 'Other IT'])]
+el.groupby(['parent_sym', 'grp']).w.sum().unstack(fill_value=0).round(2).sort_values('Other IT', ascending=False).to_csv('out/table6_greece_flows.csv')
