@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Step 7: exploratory policy-event comparisons. Country-year panel, EU-27 buyers.
-Two-sided placebo-in-space p = (1 + #{controls: |b_ctrl| >= |b_treated|}) / (1 + #controls)."""
+"""Step 7: exploratory policy-event comparisons. Country-year panel of IT notices, EU-27 buyers.
+Fixed eligible panel = the event country + 21 comparison countries. Placebos re-assign the event year to each comparison
+country within the panel of the 21 comparison countries (the event country removed), so that every estimate uses the same
+estimator on panels of identical composition. Two-sided placebo-in-space p = (1 + #{|b_placebo| >= |b_treated|}) / (1 + 21)."""
 import warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd, statsmodels.formula.api as smf, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-g = pd.read_parquet('data/geography.parquet', columns=['b','year','grp','channel','parent_sym'])
 EU = sorted('AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split())
-g = g[g.b.isin(EU)].copy()
-g['vl'] = (g.grp == 'Vendor-linked').astype(int); g['vd'] = (g.channel == 'Vendor direct').astype(int)
-g['nonEU'] = (~g.parent_sym.isin(EU)).astype(int)
-P = g.groupby(['b','year']).agg(n=('vl','size'), vl=('vl','mean'), vd=('vd','mean'), nonEU=('nonEU','mean')).reset_index()
-thin = P.groupby('b').n.min(); excluded_thin = sorted(thin[thin < 30].index)
+Nn = pd.read_parquet('data/notices_analysis.parquet', columns=['key', 'c', 'year', 'channel'])
+Nn = Nn[Nn.c.isin(EU)].rename(columns={'c': 'b'})
+Nn['vl'] = Nn.channel.isin(['Vendor direct', 'Reseller, product-confirmed', 'Product in title']).astype(int)
+Nn['vd'] = (Nn.channel == 'Vendor direct').astype(int)
+g = pd.read_parquet('data/geography.parquet', columns=['key', 'b', 'year', 'parent_sym', 'w'])
+g = g[g.b.isin(EU)].copy(); g['nex'] = g.w * (~g.parent_sym.isin(EU))
+ne = g.groupby(['b', 'year']).agg(nex=('nex', 'sum'), wn=('w', 'sum'))
+P = Nn.groupby(['b', 'year']).agg(n=('vl', 'size'), vl=('vl', 'mean'), vd=('vd', 'mean')).join(ne)
+P['nonEU'] = P.nex / P.wn; P = P.drop(columns=['nex', 'wn']).reset_index()
+thin = P.groupby('b').n.min(); excluded_thin = sorted(set(thin[thin < 30].index) - {'NL', 'EL', 'FR', 'IT'})   # comparison countries only
 P = P[~P.b.isin(excluded_thin)]
 EVENTS = {'NL': 2019, 'EL': 2021, 'FR': 2022, 'IT': 2023}
 controls = sorted(set(P.b) - set(EVENTS))
@@ -22,7 +28,7 @@ def est(panel, tc, y0, out, weighted=True):
 def placebo(panel, tc, y0, out, weighted=True):
     b = est(panel, tc, y0, out, weighted); pl = []
     for pc in controls:
-        Q = panel[(panel.b != tc)].copy()
+        Q = panel[panel.b.isin(controls)].copy()          # fixed panel: the 21 comparison countries
         Q['b'] = Q.b.where(Q.b != pc, '__T')
         s = Q.copy(); s['post'] = ((s.b == '__T') & (s.year >= y0)).astype(int)
         pl.append(smf.wls(f"{out} ~ post + C(b) + C(year)", data=s, weights=s.n if weighted else np.ones(len(s))).fit().params['post'])

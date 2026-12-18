@@ -10,16 +10,16 @@ def r_assort(W):
     E = W.unstack(fill_value=0).reindex(index=cs, columns=cs, fill_value=0).values.astype(float); E /= E.sum()
     a, b = E.sum(1), E.sum(0); return (np.trace(E) - a @ b) / (1 - a @ b)
 def draw(sub, fname, share_thr, POS=None, NODES=None):
-    W = sub.groupby(['b', 'parent_sym']).size()
+    W = sub.groupby(['b', 'parent_sym']).w.sum()
     r = r_assort(W)
     orgs = pd.concat([pd.DataFrame({'c': sub.b, 'o': sub.buyer_name.map(norm) + '|b'}),
                       pd.DataFrame({'c': sub.parent_sym, 'o': sub.winner_name.map(norm) + '|w'})]).drop_duplicates()
     card = orgs.groupby('c').size()
-    xb = int((sub.b != sub.parent_sym).sum()); thr = max(5, int(round(share_thr * xb)))
+    xb = float(sub.w[sub.b != sub.parent_sym].sum()); thr = max(5, int(round(share_thr * xb)))
     G = nx.DiGraph()
     if NODES: G.add_nodes_from(NODES)
     for (u, v), w in W.items():
-        if w >= thr and u != v: G.add_edge(u, v, weight=int(w))
+        if w >= thr and u != v: G.add_edge(u, v, weight=float(w))
     for n in list(G.nodes()):
         G.nodes[n]['self'] = int(W.get((n, n), 0))
     if POS is None: return G
@@ -38,7 +38,7 @@ def draw(sub, fname, share_thr, POS=None, NODES=None):
         A.get_edge(u, v).attr.update(penwidth=f'{0.4 + 5 * (w / wmax) ** 0.5:.2f}', arrowsize='0.5',
                                      color='#a5432aaa' if v not in EU else '#3b5b8588')
     for ext in ('pdf', 'svg', 'png'): A.draw(f'out/{fname}.{ext}', prog='neato', args='-n -s1')
-    return dict(n=len(sub), r=round(r, 3), thr=thr, nodes=G.number_of_nodes(), edges=G.number_of_edges(), wmax=wmax)
+    return dict(n=round(float(sub.w.sum())), r=round(r, 3), thr=thr, nodes=G.number_of_nodes(), edges=G.number_of_edges(), wmax=wmax)
 TH = 0.005
 Ga = draw(d[d.grp == 'Vendor-linked'], None, TH); Gb = draw(d[d.grp == 'Other IT'], None, TH)
 U = nx.Graph(); U.add_edges_from(Ga.edges()); U.add_edges_from(Gb.edges())
@@ -49,6 +49,6 @@ N = list(U.nodes())
 print('vendor-linked', draw(d[d.grp == 'Vendor-linked'], 'fig1a_vendor_linked', TH, P, N))
 print('other IT', draw(d[d.grp == 'Other IT'], 'fig1b_other_it', TH, P, N))
 # companion table: main supplier-parent countries (share of cross-border awards)
-t = (d[d.b != d.parent_sym].groupby(['grp', 'parent_sym']).size().groupby(level=0, group_keys=False)
+t = (d[d.b != d.parent_sym].groupby(['grp', 'parent_sym']).w.sum().groupby(level=0, group_keys=False)
      .apply(lambda s: (s / s.sum()).sort_values(ascending=False).head(8)).round(3))
 t.to_csv('out/table_parent_countries.csv'); print(t)

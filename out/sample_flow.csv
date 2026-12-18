@@ -1,0 +1,10 @@
+source,step,rows,notices
+legacy,award rows in IT subset,207399.0,130833
+legacy,after removing cancelled,207386.0,130821
+eforms,result notices retrieved,,56430
+legacy_api,legacy-format notices published in 2024 (excluded),,1344
+legacy,notices with at least one named winner,,115227
+legacy,notices without a named winner (excluded),,15594
+eforms,notices with at least one named winner,,49068
+eforms,notices without a named winner (excluded),,7362
+all,analysis notices,,164295

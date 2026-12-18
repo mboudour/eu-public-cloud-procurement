@@ -1,22 +1,25 @@
-grp,parent_sym,0
-Other IT,FR,0.176
-Other IT,US,0.11
-Other IT,UK,0.107
-Other IT,DE,0.097
-Other IT,JP,0.087
-Other IT,NO,0.058
-Other IT,CA,0.046
-Other IT,IE,0.04
-Supplier-only reseller,CH,0.643
-Supplier-only reseller,NO,0.196
-Supplier-only reseller,DE,0.145
-Supplier-only reseller,US,0.014
-Supplier-only reseller,IE,0.001
-Vendor-linked,US,0.393
-Vendor-linked,CH,0.165
-Vendor-linked,NO,0.116
-Vendor-linked,DE,0.074
-Vendor-linked,UK,0.068
-Vendor-linked,FR,0.067
-Vendor-linked,JP,0.036
-Vendor-linked,PL,0.031
+grp,parent_sym,w
+Other IT,FR,0.163
+Other IT,US,0.121
+Other IT,UK,0.11
+Other IT,DE,0.109
+Other IT,JP,0.09
+Other IT,NO,0.052
+Other IT,CA,0.042
+Other IT,IE,0.035
+Supplier-only reseller,CH,0.634
+Supplier-only reseller,NO,0.184
+Supplier-only reseller,DE,0.13
+Supplier-only reseller,US,0.018
+Supplier-only reseller,UK,0.01
+Supplier-only reseller,FR,0.005
+Supplier-only reseller,JP,0.004
+Supplier-only reseller,PL,0.003
+Vendor-linked,US,0.436
+Vendor-linked,CH,0.162
+Vendor-linked,NO,0.106
+Vendor-linked,DE,0.072
+Vendor-linked,UK,0.067
+Vendor-linked,FR,0.047
+Vendor-linked,JP,0.035
+Vendor-linked,PL,0.027

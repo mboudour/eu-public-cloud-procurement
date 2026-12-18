@@ -1,0 +1,10 @@
+{
+ "n_other": 46176,
+ "candidates": 999,
+ "cand_share_noncomp": 0.013957446808510639,
+ "cand_share_comp": 0.023263075722092116,
+ "noncomp_rate_candidates": 0.08401639344262295,
+ "noncomp_rate_noncandidates": 0.1336979851831337,
+ "single_comp_rate_candidates": 0.3519061583577713,
+ "single_comp_rate_noncandidates": 0.3516924395279087
+}

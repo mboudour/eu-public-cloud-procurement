@@ -1,10 +1,6 @@
 import gzip, json, pandas as pd
 D='data'
-d=pd.read_parquet(f'{D}/contracts.parquet',columns=['source','notice_id'])
-def key(src,nid):
-    s=str(nid)
-    return f"{int(s[4:])}-{s[:4]}" if src=='ted_csv' else s
-keys=set(key(a,b) for a,b in d.itertuples(index=False))
+keys=set(pd.read_parquet(f'{D}/notices.parquet',columns=['key']).key)
 ef={}
 for l in gzip.open(f'{D}/ted/ted_modif_2016_2025.jsonl.gz','rt'):
     x=json.loads(l); p=x.get('modification-previous-notice-identifier')

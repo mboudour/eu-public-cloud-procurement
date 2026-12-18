@@ -1,6 +1,6 @@
-chan,size,mean
-Other IT,55737,0.1628
-"Reseller, supplier-only",630,0.2667
-Product in title,1591,0.2458
-"Reseller, product-confirmed",301,0.3256
-Vendor direct,300,0.4
+chan,ties,recur
+Other IT,62742,0.1714959676134009
+Product in title,2325,0.221505376344086
+"Reseller, product-confirmed",483,0.2836438923395445
+"Reseller, supplier-only",1366,0.2349926793557833
+Vendor direct,494,0.2834008097165992

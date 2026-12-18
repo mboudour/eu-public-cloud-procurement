@@ -1,34 +1,34 @@
 country,post_year,outcome,weighted,estimate_pp,k_controls_as_large,n_controls,p_placebo
-NL,2019,vl,True,1.22,11,21,0.5455
-NL,2019,vl,False,0.9,14,21,0.6818
-NL,2019,vd,True,0.37,11,21,0.5455
-NL,2019,vd,False,0.27,13,21,0.6364
-NL,2019,nonEU,True,3.86,2,21,0.1364
-NL,2019,nonEU,False,2.62,6,21,0.3182
-EL,2021,vl,True,-2.9,1,21,0.0909
-EL,2021,vl,False,-4.22,1,21,0.0909
-EL,"2019 (fake, pre-period only)",vl,True,-5.29,1,21,0.0909
-EL,2021,vd,True,0.53,5,21,0.2727
-EL,2021,vd,False,0.47,6,21,0.3182
-EL,"2019 (fake, pre-period only)",vd,True,0.17,16,21,0.7727
-EL,2021,nonEU,True,7.88,1,21,0.0909
-EL,2021,nonEU,False,10.52,0,21,0.0455
-EL,"2019 (fake, pre-period only)",nonEU,True,4.1,2,21,0.1364
-FR,2022,vl,True,-0.13,19,21,0.9091
-FR,2022,vl,False,-0.22,19,21,0.9091
-FR,"2020 (fake, pre-period only)",vl,True,-0.15,21,21,1.0
-FR,2022,vd,True,0.23,14,21,0.6818
-FR,2022,vd,False,0.19,13,21,0.6364
-FR,"2020 (fake, pre-period only)",vd,True,0.11,15,21,0.7273
-FR,2022,nonEU,True,0.53,19,21,0.9091
-FR,2022,nonEU,False,0.33,21,21,1.0
-FR,"2020 (fake, pre-period only)",nonEU,True,0.75,15,21,0.7273
-IT,2023,vl,True,-1.47,4,21,0.2273
-IT,2023,vl,False,-1.66,5,21,0.2727
-IT,"2021 (fake, pre-period only)",vl,True,-0.41,18,21,0.8636
-IT,2023,vd,True,-1.7,0,21,0.0455
-IT,2023,vd,False,-1.85,0,21,0.0455
-IT,"2021 (fake, pre-period only)",vd,True,-1.28,1,21,0.0909
-IT,2023,nonEU,True,-2.77,2,21,0.1364
-IT,2023,nonEU,False,-3.4,2,21,0.1364
-IT,"2021 (fake, pre-period only)",nonEU,True,-4.2,3,21,0.1818
+NL,2019,vl,True,1.77,8,21,0.4091
+NL,2019,vl,False,1.53,9,21,0.4545
+NL,2019,vd,True,0.52,11,21,0.5455
+NL,2019,vd,False,0.25,14,21,0.6818
+NL,2019,nonEU,True,1.6,11,21,0.5455
+NL,2019,nonEU,False,0.94,15,21,0.7273
+EL,2021,vl,True,-1.0,10,21,0.5
+EL,2021,vl,False,-1.66,9,21,0.4545
+EL,"2019 (fake, pre-period only)",vl,True,-2.88,6,21,0.3182
+EL,2021,vd,True,0.83,6,21,0.3182
+EL,2021,vd,False,0.67,7,21,0.3636
+EL,"2019 (fake, pre-period only)",vd,True,0.27,13,21,0.6364
+EL,2021,nonEU,True,2.54,6,21,0.3182
+EL,2021,nonEU,False,2.03,9,21,0.4545
+EL,"2019 (fake, pre-period only)",nonEU,True,0.74,12,21,0.5909
+FR,2022,vl,True,0.01,21,21,1.0
+FR,2022,vl,False,-0.07,21,21,1.0
+FR,"2020 (fake, pre-period only)",vl,True,0.02,21,21,1.0
+FR,2022,vd,True,0.32,14,21,0.6818
+FR,2022,vd,False,0.23,15,21,0.7273
+FR,"2020 (fake, pre-period only)",vd,True,0.19,16,21,0.7727
+FR,2022,nonEU,True,1.29,14,21,0.6818
+FR,2022,nonEU,False,0.89,15,21,0.7273
+FR,"2020 (fake, pre-period only)",nonEU,True,0.86,15,21,0.7273
+IT,2023,vl,True,0.03,21,21,1.0
+IT,2023,vl,False,-0.3,19,21,0.9091
+IT,"2021 (fake, pre-period only)",vl,True,-0.09,19,21,0.9091
+IT,2023,vd,True,-1.4,2,21,0.1364
+IT,2023,vd,False,-1.5,2,21,0.1364
+IT,"2021 (fake, pre-period only)",vd,True,-1.37,2,21,0.1364
+IT,2023,nonEU,True,-2.95,3,21,0.1818
+IT,2023,nonEU,False,-3.93,3,21,0.1818
+IT,"2021 (fake, pre-period only)",nonEU,True,-4.82,2,21,0.1364

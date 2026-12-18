@@ -1,120 +1,132 @@
 {
  "channel_counts": {
-  "Other IT": 276426,
-  "Product in title": 6174,
-  "Reseller, supplier-only": 2964,
-  "Vendor direct": 1411,
-  "Reseller, product-confirmed": 1202
+  "Other IT": 154969,
+  "Product in title": 4511,
+  "Reseller, supplier-only": 2277,
+  "Vendor direct": 1373,
+  "Reseller, product-confirmed": 1165
  },
  "vendor_direct_by_vendor": {
-  "Oracle": 988,
-  "Microsoft": 394,
+  "Oracle": 964,
+  "Microsoft": 382,
   "AWS": 23,
-  "Google": 6
+  "Google": 4
  },
- "winner_names_matching_two_vendors": 5,
- "channel_by_vendor": {
-  "(unknown)": {
-   "Other IT": 276426,
+ "product_vendor_by_channel": {
+  "(none)": {
+   "Other IT": 154969,
    "Product in title": 0,
    "Reseller, product-confirmed": 0,
-   "Reseller, supplier-only": 2964,
+   "Reseller, supplier-only": 2277,
    "Vendor direct": 0
   },
   "AWS": {
    "Other IT": 0,
-   "Product in title": 40,
+   "Product in title": 32,
    "Reseller, product-confirmed": 2,
    "Reseller, supplier-only": 0,
    "Vendor direct": 23
   },
   "Google": {
    "Other IT": 0,
-   "Product in title": 60,
-   "Reseller, product-confirmed": 5,
+   "Product in title": 54,
+   "Reseller, product-confirmed": 4,
    "Reseller, supplier-only": 0,
-   "Vendor direct": 6
+   "Vendor direct": 4
   },
   "Microsoft": {
    "Other IT": 0,
-   "Product in title": 4115,
-   "Reseller, product-confirmed": 1134,
+   "Product in title": 3031,
+   "Reseller, product-confirmed": 1123,
    "Reseller, supplier-only": 0,
-   "Vendor direct": 394
+   "Vendor direct": 382
   },
   "Oracle": {
    "Other IT": 0,
-   "Product in title": 1959,
-   "Reseller, product-confirmed": 61,
+   "Product in title": 1394,
+   "Reseller, product-confirmed": 36,
    "Reseller, supplier-only": 0,
-   "Vendor direct": 988
+   "Vendor direct": 964
   }
  },
+ "notices_with_multi_vendor_winner_string": 0,
+ "multi_vendor_winner_strings": [],
  "cloud_by_channel": {
-  "sum": {
-   "Other IT": 8025,
-   "Product in title": 1015,
-   "Reseller, product-confirmed": 185,
-   "Reseller, supplier-only": 165,
-   "Vendor direct": 49
-  },
-  "mean": {
-   "Other IT": 0.029,
-   "Product in title": 0.164,
-   "Reseller, product-confirmed": 0.154,
-   "Reseller, supplier-only": 0.056,
-   "Vendor direct": 0.035
-  }
+  "Other IT": 4189,
+  "Product in title": 747,
+  "Reseller, product-confirmed": 185,
+  "Reseller, supplier-only": 70,
+  "Vendor direct": 35
+ },
+ "text_coverage_by_format_year": {
+  "eforms-2023": 1.0,
+  "eforms-2024": 1.0,
+  "eforms-2025": 1.0,
+  "legacy-2016": 0.471,
+  "legacy-2017": 1.0,
+  "legacy-2018": 1.0,
+  "legacy-2019": 1.0,
+  "legacy-2020": 1.0,
+  "legacy-2021": 1.0,
+  "legacy-2022": 1.0,
+  "legacy-2023": 1.0
+ },
+ "multi_winner_share_by_channel": {
+  "Other IT": 0.138,
+  "Product in title": 0.197,
+  "Reseller, product-confirmed": 0.2,
+  "Reseller, supplier-only": 0.23,
+  "Vendor direct": 0.036
  },
  "validation_eforms_description": {
   "Vendor direct": {
-   "n": 253,
-   "description_names_vendor": 205,
-   "share": 0.8103,
+   "n": 252,
+   "description_names_vendor": 207,
+   "share": 0.8214,
    "ci95": [
-    0.7575,
-    0.8538
+    0.7694,
+    0.8638
    ]
   },
   "Reseller, product-confirmed": {
-   "n": 409,
-   "description_names_vendor": 389,
-   "share": 0.9511,
+   "n": 459,
+   "description_names_vendor": 408,
+   "share": 0.8889,
    "ci95": [
-    0.9257,
-    0.9681
+    0.8568,
+    0.9145
    ]
   },
   "Reseller, supplier-only": {
-   "n": 669,
-   "description_names_vendor": 75,
-   "share": 0.1121,
+   "n": 585,
+   "description_names_vendor": 87,
+   "share": 0.1487,
    "ci95": [
-    0.0904,
-    0.1383
+    0.1222,
+    0.1798
    ]
   },
   "Product in title": {
-   "n": 1898,
-   "description_names_vendor": 1732,
-   "share": 0.9125,
+   "n": 1555,
+   "description_names_vendor": 1418,
+   "share": 0.9119,
    "ci95": [
-    0.899,
-    0.9244
+    0.8968,
+    0.925
    ]
   },
   "Other IT": {
-   "n": 75617,
-   "description_names_vendor": 1317,
-   "share": 0.0174,
+   "n": 46176,
+   "description_names_vendor": 999,
+   "share": 0.0216,
    "ci95": [
-    0.0165,
-    0.0184
+    0.0203,
+    0.023
    ]
   }
  },
- "title_desc_same_vendor": {
-  "n": 2309,
-  "agree": 2308
+ "text_desc_same_vendor": {
+  "n": 2017,
+  "agree": 2011
  }
 }
